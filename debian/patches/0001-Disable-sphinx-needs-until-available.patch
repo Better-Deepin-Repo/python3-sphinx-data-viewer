@@ -1,0 +1,92 @@
+From: Christian Bayle <bayle@debian.org>
+Date: Sun, 20 Apr 2025 01:27:44 +0200
+Subject: Build docs without Sphinx-Needs
+
+Forwarded: not-needed
+---
+ docs/conf.py   |  1 -
+ docs/index.rst | 47 -----------------------------------------------
+ pyproject.toml |  1 -
+ 3 files changed, 49 deletions(-)
+
+diff --git a/docs/conf.py b/docs/conf.py
+index fa86181..eeeb277 100644
+--- a/docs/conf.py
++++ b/docs/conf.py
+@@ -22,7 +22,6 @@ extensions = [
+     "sphinx.ext.autodoc",
+     "sphinx_data_viewer",
+     "sphinxcontrib.plantuml",
+-    "sphinx_needs",
+     "sphinx_design",
+     "sphinx_copybutton",
+ ]
+diff --git a/docs/index.rst b/docs/index.rst
+index 8d2f30b..8b3e7a0 100644
+--- a/docs/index.rst
++++ b/docs/index.rst
+@@ -270,52 +270,5 @@ Works well with...
+ Here are some ideas and examples, how ``data-viewer`` could be used together with other Sphinx extensions.
+ 
+-Sphinx-Needs
+-~~~~~~~~~~~~
+-Use `Sphinx-Needs <https://sphinxcontrib-needs.readthedocs.io>`_ to define process elements like requirements and
+-specifications. And ``Sphinx-Data-Viewer`` to explain data structures more easily.
+-
+-.. tab-set::
+-
+-    .. tab-item:: Result
+-
+-       .. spec:: /api/user return value
+-          :id: SPEC_001
+-          :tags: endpoint, user
+-          :status: open
+-
+-          For our API endpoint ``/api/user`` the default data structure of the return value of a successful GET
+-          request shall look like:
+-
+-          .. data-viewer::
+-             :expand:
+-
+-             {
+-                "username": "peterbomber",
+-                "email": "peterbomber@my_company.net",
+-                "active": true
+-             }
+-
+-    .. tab-item:: Code
+-    
+-       .. code-block:: rst
+-    
+-          .. spec:: /api/user return value
+-             :id: SPEC_001
+-             :tags: endpoint, user
+-             :status: open
+-    
+-             For our API endpoint ``/api/user`` the default data structure of the return value of a successful GET
+-             request shall look like:
+-    
+-             .. data-viewer::
+-                :expand:
+-    
+-                {
+-                   "username": "peterbomber",
+-                   "email": "peterbomber@my_company.net",
+-                   "active": true
+-                }
+-
+ Sphinx-Design
+ ~~~~~~~~~~~~~
+ `Sphinx-Design <https://sphinx-design.readthedocs.io>`_ can be used to bring cards, tabs and dropdowns into your
+diff --git a/pyproject.toml b/pyproject.toml
+index 6448c16..b37e553 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -29,7 +29,6 @@ Documentation = "https://sphinx-data-viewer.readthedocs.io/en/latest/"
+ docs = [
+     "furo",
+     "sphinx-design",
+-    "sphinx-needs",
+     "sphinxcontrib.plantuml",
+     "sphinx-copybutton",
+ ]
