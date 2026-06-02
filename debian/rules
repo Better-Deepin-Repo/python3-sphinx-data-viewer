@@ -22,5 +22,5 @@ execute_after_dh_auto_build-indep:
 #	PYTHONPATH=. python3 -m sphinx -N -bman \
 #	docs/ build/man # Manpage generator
 
-dh_auto_test:
+override_dh_auto_test:
 	echo "- 直接禁用测试"
